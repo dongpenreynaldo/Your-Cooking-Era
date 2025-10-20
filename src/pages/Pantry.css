@@ -1,0 +1,67 @@
+/* pantry_css - adjusted to use theme variables and mobile-first layout */
+.pantry-page {
+  background: var(--card)af3;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  color: #4b2e05;
+  max-width: 800px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.pantry-list {
+  list-style: none;
+  padding: 0;
+}
+
+.pantry-list li {
+  background: #f7dba7;
+  margin: 8px auto;
+  padding: 12px 20px;
+  border-radius: 10px;
+  width: 80%;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.pantry-list li:hover {
+  background: #f3c57a;
+  transform: scale(1.02);
+}
+
+.item-id {
+  font-size: 12px;
+  color: #6a4b15;
+}
+
+.tree-view {
+  margin-top: 20px;
+}
+
+.constellation {
+  margin: 20px 0;
+  border: 2px dashed #d2b48c;
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--card)6e1;
+}
+
+.cancel-btn {
+  background: #f3c57a;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #4b2e05;
+  font-weight: 600;
+}
+
+.cancel-btn:hover {
+  background: #e4ae56;
+}

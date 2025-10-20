@@ -1,0 +1,253 @@
+
+/* THEME VARIABLES - Homey Kitchen Light Theme */
+:root{
+  --bg: #FBF8F3; /* warm cream */
+  --card: #FFFFFF; /* white cards */
+  --muted: #8b8b8b; /* muted text */
+  --accent: #D9735A; /* warm terracotta */
+  --accent-2: #A3C396; /* soft sage */
+  --wood: #E7D6C5; /* light wood */
+  --shadow: 0 6px 18px rgba(17,17,17,0.08);
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.6);
+  --text: #222222;
+  --badge-bg: #FFF5F2;
+  --transition: 180ms;
+  --font-sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Base reset & typography */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  background: linear-gradient(180deg, var(--bg), #FFFDFB 80%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.35;
+  padding:0 8px; /* mobile-first padding */
+}
+
+/* Container */
+.app-container{
+  max-width:980px;
+  margin:0 auto;
+  padding:18px 12px 60px 12px;
+}
+
+/* Card */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:12px;
+  transition:transform var(--transition), box-shadow var(--transition);
+}
+.card:hover{ transform: translateY(-3px); box-shadow: 0 10px 30px rgba(17,17,17,0.09); }
+
+/* Buttons */
+.button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 6px 18px rgba(217,115,90,0.12);
+}
+.button:active{ transform: translateY(1px) scale(0.995); }
+.button.secondary{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid rgba(217,115,90,0.12);
+}
+
+/* Badges (gamified) */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:var(--badge-bg);
+  color:var(--accent);
+  font-weight:700;
+  font-size:0.9rem;
+  box-shadow: none;
+}
+
+/* Cards grid mobile-first */
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+/* Header / navbar adjustments */
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 6px;
+  background:transparent;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:1.1rem;
+}
+.brand .logo-splash{
+  width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--wood),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;
+}
+
+/* Inputs and forms */
+.input, textarea, select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(34,34,34,0.06);
+  background:linear-gradient(180deg, #fff, var(--glass));
+  font-size:0.95rem;
+}
+
+/* Small helpers */
+.small{font-size:0.88rem;color:var(--muted)}
+
+/* Responsive breakpoints */
+@media(min-width:720px){
+  .grid{ grid-template-columns: repeat(2, 1fr); }
+  body{ padding:0 28px; }
+}
+
+@media(min-width:1100px){
+  .grid{ grid-template-columns: repeat(3, 1fr); }
+  .app-container{ padding:28px; }
+}
+/* Nice subtle animations */
+.fade-in { animation: fadeIn 400ms ease both; }
+@keyframes fadeIn{ from{opacity:0; transform: translateY(6px)} to{opacity:1; transform:none} }
+
+
+/* --- original index.css content preserved below --- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff8f0;
+  color: #3a2e2a;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #d9b99b;
+  padding: 10px 20px;
+  color: white;
+}
+
+.logo {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.nav-buttons button {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #f7e2c8;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-buttons button:hover {
+  background-color: #f3d8b3;
+}
+
+.home, .make-page, .pantry-page, .tree-page {
+  text-align: center;
+  padding: 30px;
+}
+
+button {
+  cursor: pointer;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.ingredient-input {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ingredient-list, .pantry-list {
+  list-style: none;
+  padding: 0;
+}
+
+.pantry-list li {
+  background: #fff4e3;
+  margin: 5px auto;
+  padding: 8px;
+  border-radius: 5px;
+  width: 200px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pantry-list li:hover {
+  background: #f3e0c2;
+}
+
+.confirm-button {
+  background-color: #8bc34a;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.cancel-button {
+  background-color: #c0392b;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fffaf2;
+  padding: 20px;
+  border-radius: 10px;
+  min-width: 300px;
+}
